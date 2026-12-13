@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오일 문자 도우미</title>
+<style>
+  :root { --main:#e8871e; --bg:#fbf7f1; --ink:#2b2b2b; --line:#e6dccd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:640px; margin:0 auto; padding:16px 14px 80px; }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  .sub { color:#6b6358; font-size:14px; margin-bottom:16px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; }
+  .box h2 { font-size:16px; margin:0 0 8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:flex; align-items:center; gap:6px; padding:10px 14px; border:2px solid var(--line); border-radius:999px; background:#fff; font-size:16px; cursor:pointer; user-select:none; }
+  .chip.on { border-color:var(--main); background:#fff3e2; font-weight:bold; }
+  .chip input { display:none; }
+  .step { display:flex; align-items:center; gap:8px; font-weight:bold; font-size:15px; margin:0 0 8px; }
+  .num { background:var(--main); color:#fff; border-radius:50%; width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; flex:none; }
+  .msg { white-space:pre-wrap; background:#f6f1e8; border-radius:10px; padding:12px; font-size:15px; max-height:260px; overflow:auto; margin-bottom:10px; word-break:break-all; }
+  .msg.collapsed { max-height:110px; }
+  button { font-family:inherit; font-size:16px; border:0; border-radius:10px; padding:12px 18px; cursor:pointer; }
+  .copy { background:var(--main); color:#fff; font-weight:bold; width:100%; }
+  .copy.done { background:#3a9d5d; }
+  .ghost { background:#eee; color:#333; font-size:14px; padding:8px 12px; margin-top:6px; }
+  .card.sent { opacity:.55; }
+  .imgwrap img { max-width:100%; border-radius:10px; display:block; margin-bottom:10px; }
+  .noimg { background:#fff3e2; border:1px dashed var(--main); border-radius:10px; padding:12px; font-size:14px; margin-bottom:10px; }
+  .oiltitle { font-size:18px; font-weight:bold; margin:20px 0 8px; color:var(--main); }
+  .hint { font-size:13px; color:#6b6358; }
+  .reset { margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌿 오일 문자 도우미</h1>
+  <div class="sub">손님이 산 오일을 고르면, 보낼 순서대로 문자가 나와요. 위에서부터 <b>[복사]</b>를 누르고 문자 앱에 붙여넣어 보내세요.</div>
+
+  <div class="box">
+    <h2>① 손님이 구매한 오일 (여러 개 고를 수 있어요)</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="out"></div>
+  <button class="ghost reset" id="reset" style="display:none">모두 '안 보냄'으로 되돌리기</button>
+</div>
+
+<script src="오일글.js"></script>
+<script>
+const D = window.SMS_DATA;
+const chips = document.getElementById('chips');
+const out = document.getElementById('out');
+const resetBtn = document.getElementById('reset');
+let selected = [];
+
+D.oils.forEach((o, i) => {
+  const label = document.createElement('label');
+  label.className = 'chip';
+  label.innerHTML = '<input type="checkbox" value="' + i + '"><span>' + o.name + '</span>';
+  label.querySelector('input').addEventListener('change', () => {
+    selected = [...chips.querySelectorAll('input:checked')].map(x => +x.value);
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.querySelector('input').checked));
+    render();
+  });
+  chips.appendChild(label);
+});
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove();
+  }
+}
+
+let counter = 0;
+function card(label, text) {
+  counter++;
+  const d = document.createElement('div');
+  d.className = 'box card';
+  d.innerHTML = '<div class="step"><span class="num">' + counter + '</span>' + label + '</div>';
+  const m = document.createElement('div'); m.className = 'msg'; m.textContent = text;
+  const b = document.createElement('button'); b.className = 'copy'; b.textContent = '📋 복사';
+  b.onclick = async () => {
+    await copyText(text);
+    b.textContent = '✅ 복사됨 — 붙여넣어 보내세요'; b.classList.add('done'); d.classList.add('sent');
+  };
+  d.append(m, b);
+  return d;
+}
+
+function imageCard(oil) {
+  counter++;
+  const d = document.createElement('div');
+  d.className = 'box card';
+  d.innerHTML = '<div class="step"><span class="num">' + counter + '</span>' + oil.name + ' 이미지 (사진으로 먼저 보내세요)</div>';
+  const w = document.createElement('div'); w.className = 'imgwrap';
+  const img = new Image(); img.src = oil.image; img.alt = oil.name + ' 이미지';
+  img.onerror = () => {
+    w.innerHTML = '<div class="noimg">이미지 파일이 아직 없어요.<br><b>' + oil.image + '</b> 이름으로 이 폴더에 넣어 주세요.</div>';
+  };
+  w.appendChild(img);
+  const note = document.createElement('div'); note.className = 'hint';
+  note.textContent = '이미지를 길게 누르거나(휴대폰) 오른쪽 클릭(컴퓨터)해서 복사·저장한 뒤 보내세요.';
+  d.append(w, note);
+  return d;
+}
+
+function render() {
+  out.innerHTML = ''; counter = 0;
+  if (!selected.length) { resetBtn.style.display = 'none'; return; }
+  selected.forEach(i => {
+    const o = D.oils[i];
+    const t = document.createElement('div'); t.className = 'oiltitle'; t.textContent = '🌿 ' + o.name + ' 오일';
+    out.appendChild(t);
+    if (o.image) out.appendChild(imageCard(o));
+    o.parts.forEach(p => out.appendChild(card(o.name + ' · ' + p.label, p.text)));
+  });
+  const c = document.createElement('div'); c.className = 'oiltitle'; c.textContent = '💌 마지막에 한 번만';
+  out.appendChild(c);
+  D.closing.forEach(p => out.appendChild(card(p.label, p.text)));
+  resetBtn.style.display = 'block';
+}
+
+resetBtn.onclick = render;
+</script>
+</body>
+</html>
