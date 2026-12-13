@@ -165,7 +165,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o08.jpg"
+   "이미지/g08.jpg"
   ]
  },
  {
@@ -186,8 +186,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o09.jpg",
-   "이미지/o09-2.jpg"
+   "이미지/g09.jpg"
   ]
  },
  {
@@ -208,7 +207,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o10.jpg"
+   "이미지/g10.jpg"
   ]
  },
  {
@@ -229,7 +228,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o11.jpg"
+   "이미지/g11.jpg"
   ]
  },
  {
@@ -271,7 +270,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o13.jpg"
+   "이미지/g13.jpg"
   ]
  },
  {
@@ -313,7 +312,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o15.jpg"
+   "이미지/g15.jpg"
   ]
  },
  {
@@ -355,7 +354,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o17.jpg"
+   "이미지/g17.jpg"
   ]
  },
  {
@@ -376,7 +375,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o18.jpg"
+   "이미지/g18.jpg"
   ]
  },
  {
@@ -397,7 +396,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o19.jpg"
+   "이미지/g19.jpg"
   ]
  },
  {
@@ -418,7 +417,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o20.jpg"
+   "이미지/g20.jpg"
   ]
  },
  {
@@ -439,8 +438,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o21.jpg",
-   "이미지/o21-2.jpg"
+   "이미지/g21.jpg"
   ]
  },
  {
@@ -461,7 +459,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o22.jpg"
+   "이미지/g22.jpg"
   ]
  },
  {
@@ -482,7 +480,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o23.jpg"
+   "이미지/g23.jpg"
   ]
  },
  {
@@ -503,7 +501,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o24.jpg"
+   "이미지/g24.jpg"
   ]
  },
  {
@@ -545,7 +543,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o26.jpg"
+   "이미지/g26.jpg"
   ]
  },
  {
@@ -566,7 +564,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o27.jpg"
+   "이미지/g27.jpg"
   ]
  },
  {
@@ -629,8 +627,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o30.jpg",
-   "이미지/o30-2.jpg"
+   "이미지/g30.jpg"
   ]
  },
  {
@@ -651,8 +648,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o31.jpg",
-   "이미지/o31-2.jpg"
+   "이미지/g31.jpg"
   ]
  },
  {
@@ -677,8 +673,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o32.jpg",
-   "이미지/o32-2.jpg"
+   "이미지/g32.jpg"
   ]
  },
  {
@@ -741,7 +736,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o35.jpg"
+   "이미지/g35.jpg"
   ]
  },
  {
@@ -783,7 +778,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o37.jpg"
+   "이미지/g37.jpg"
   ]
  },
  {
@@ -804,7 +799,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o38.jpg"
+   "이미지/g38.jpg"
   ]
  },
  {
@@ -825,7 +820,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o39.jpg"
+   "이미지/g39.jpg"
   ]
  },
  {
@@ -867,8 +862,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o41.jpg",
-   "이미지/o41-2.jpg"
+   "이미지/g41.jpg"
   ]
  },
  {
@@ -995,8 +989,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o48.jpg",
-   "이미지/o48-2.jpg"
+   "이미지/g48.jpg"
   ]
  },
  {
@@ -1017,8 +1010,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o49.jpg",
-   "이미지/o49-2.jpg"
+   "이미지/g49.jpg"
   ]
  },
  {
@@ -1039,7 +1031,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o50.jpg"
+   "이미지/g50.jpg"
   ]
  },
  {
@@ -1102,7 +1094,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o53.jpg"
+   "이미지/g53.jpg"
   ]
  },
  {
@@ -1123,7 +1115,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o54.jpg"
+   "이미지/g54.jpg"
   ]
  },
  {
@@ -1144,7 +1136,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o55.jpg"
+   "이미지/g55.jpg"
   ]
  },
  {
@@ -1303,7 +1295,7 @@ window.SMS_DATA.oils.push(...[
    }
   ],
   "images": [
-   "이미지/o64.jpg"
+   "이미지/g64.jpg"
   ]
  },
  {
